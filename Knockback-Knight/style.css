@@ -1,0 +1,87 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #12141c;
+  color: #e6e9f2;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.hud {
+  width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background-color: #1a1d28;
+  border: 1px solid #2b3042;
+  border-radius: 8px;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#musicBtn,
+#restartBtn {
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6e9f2;
+  background-color: #262b3d;
+  border: 1px solid #38405a;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#musicBtn:hover,
+#restartBtn:hover {
+  background-color: #323952;
+  border-color: #4c5678;
+}
+
+#musicBtn:active,
+#restartBtn:active {
+  background-color: #202433;
+}
+
+#musicBtn.muted {
+  color: #9aa3ba;
+  background-color: #1f2330;
+  border-color: #2e3448;
+}
+
+#gameCanvas {
+  display: block;
+  background-color: #1a1d28;
+  border: 1px solid #2b3042;
+  border-radius: 8px;
+}
