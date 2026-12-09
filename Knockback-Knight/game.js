@@ -736,6 +736,8 @@ function damagePlayer(sourceX, sourceY) {
 }
 
 function updatePlayer(dt) {
+  const frameScale = dt * 60;
+
   if (player.invulnTimer > 0) {
     player.invulnTimer = Math.max(0, player.invulnTimer - dt);
   }
@@ -751,23 +753,24 @@ function updatePlayer(dt) {
       alpha: 0.55
     });
 
-    const dashStep = player.speed * DASH_SPEED_MULTIPLIER * (dt * 60);
+    const dashStep = player.speed * DASH_SPEED_MULTIPLIER * frameScale;
     player.x += dashDirX * dashStep;
     player.y += dashDirY * dashStep;
     dashTimer = Math.max(0, dashTimer - dt);
   } else {
     const move = getMovementVector();
     if (move) {
-      player.x += move.x * player.speed;
-      player.y += move.y * player.speed;
+      player.x += move.x * player.speed * frameScale;
+      player.y += move.y * player.speed * frameScale;
       player.facing = Math.atan2(move.y, move.x);
     }
   }
 
-  player.x += player.vx;
-  player.y += player.vy;
-  player.vx *= 0.82;
-  player.vy *= 0.82;
+  player.x += player.vx * frameScale;
+  player.y += player.vy * frameScale;
+  const bounceDamping = Math.pow(0.82, frameScale);
+  player.vx *= bounceDamping;
+  player.vy *= bounceDamping;
 
   if (Math.abs(player.vx) < 0.05) player.vx = 0;
   if (Math.abs(player.vy) < 0.05) player.vy = 0;
