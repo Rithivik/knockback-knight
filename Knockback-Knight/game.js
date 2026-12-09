@@ -545,6 +545,10 @@ function resetGame() {
   player.hp = MAX_HP;
   lastFrameTime = performance.now();
   particles = [];
+  musicStepIndex = 0;
+  if (audioCtx) {
+    nextMusicNoteTime = audioCtx.currentTime + 0.04;
+  }
   updateScoreDisplay();
   updateTimerDisplay();
   loadLevel(1);
