@@ -436,6 +436,7 @@ const LEVEL_CONFIGS = {
   }
 };
 
+/** Build an enemy instance from ENEMY_TYPES preset defaults and optional speed override. */
 function createEnemy(x, y, type = 'normal', speedOverride) {
   const preset = ENEMY_TYPES[type] || ENEMY_TYPES.normal;
   return {
@@ -470,6 +471,7 @@ function startCountdown() {
   gameState = 'countdown';
 }
 
+/** Load hazards and enemy wave for a level (1-5) and enter countdown or start state. */
 function loadLevel(levelNum, nextState = 'countdown') {
   const config = LEVEL_CONFIGS[levelNum] || LEVEL_CONFIGS[1];
   currentLevel = levelNum;
@@ -1474,6 +1476,7 @@ function drawLevelClearBanner() {
   ctx.restore();
 }
 
+/** Main animation frame loop handling countdowns, combat updates, and canvas rendering. */
 function gameLoop(now = performance.now()) {
   const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
   lastFrameTime = now;
