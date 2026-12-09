@@ -707,8 +707,10 @@ function handleCanvasMouseDown(event) {
   if (gameState !== 'playing' || levelTransitionTimer > 0) return;
 
   const rect = canvas.getBoundingClientRect();
-  const mouseX = ((event.clientX - rect.left) / rect.width) * canvas.width;
-  const mouseY = ((event.clientY - rect.top) / rect.height) * canvas.height;
+  const contentWidth = canvas.clientWidth || rect.width || canvas.width;
+  const contentHeight = canvas.clientHeight || rect.height || canvas.height;
+  const mouseX = ((event.clientX - rect.left - canvas.clientLeft) / contentWidth) * canvas.width;
+  const mouseY = ((event.clientY - rect.top - canvas.clientTop) / contentHeight) * canvas.height;
   const angle = Math.atan2(mouseY - player.y, mouseX - player.x);
 
   triggerBash(angle);
