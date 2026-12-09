@@ -1496,7 +1496,7 @@ function gameLoop(now = performance.now()) {
   }
 
   if (warningFlashTimer > 0) {
-    warningFlashTimer -= 1;
+    warningFlashTimer = Math.max(0, warningFlashTimer - dt * 60);
   }
 
   updateParticles(now, dt);
