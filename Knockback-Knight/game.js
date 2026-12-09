@@ -1121,12 +1121,15 @@ function updateEnemies(dt) {
   enemies = enemies.filter((enemy) => enemy.alive);
 }
 
-function updateParticles(now) {
+function updateParticles(now, dt) {
+  const frameScale = dt * 60;
+  const damping = Math.pow(0.93, frameScale);
+
   for (const particle of particles) {
-    particle.x += particle.vx;
-    particle.y += particle.vy;
-    particle.vx *= 0.93;
-    particle.vy *= 0.93;
+    particle.x += particle.vx * frameScale;
+    particle.y += particle.vy * frameScale;
+    particle.vx *= damping;
+    particle.vy *= damping;
   }
 
   particles = particles.filter((particle) => now - particle.createdAt < particle.duration);
@@ -1496,7 +1499,7 @@ function gameLoop(now = performance.now()) {
     warningFlashTimer -= 1;
   }
 
-  updateParticles(now);
+  updateParticles(now, dt);
   updateDashTrail(dt);
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
