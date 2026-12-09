@@ -10,8 +10,8 @@
   <main class="game-container">
     <header class="hud" aria-label="Game status">
       <div class="hud-stats">
-        <span class="hud-item">Level: <span id="level">1</span></span>
-        <span class="hud-item">Score: <span id="score">0</span></span>
+        <span class="hud-item">Level: <span id="level" aria-live="polite">1</span></span>
+        <span class="hud-item">Score: <span id="score" aria-live="polite">0</span></span>
         <span class="hud-item">Time: <span id="time">00:00</span></span>
       </div>
       <div class="hud-actions">
@@ -19,7 +19,7 @@
         <button id="restartBtn" type="button">Restart</button>
       </div>
     </header>
-    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <canvas id="gameCanvas" width="800" height="500" role="img" aria-label="Knockback Knight arena"></canvas>
   </main>
   <script src="game.js"></script>
 </body>
