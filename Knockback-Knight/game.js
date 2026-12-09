@@ -174,6 +174,7 @@ function updateMusicButton() {
   if (!musicBtn) return;
   musicBtn.textContent = musicEnabled ? 'Music: ON' : 'Music: OFF';
   musicBtn.classList.toggle('muted', !musicEnabled);
+  musicBtn.setAttribute('aria-pressed', String(musicEnabled));
 }
 
 function toggleMusic() {
