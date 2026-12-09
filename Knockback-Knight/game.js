@@ -237,7 +237,7 @@ function playNoiseSweep({ startFreq = 900, endFreq = 220, duration = 0.11, gain 
   const ctxAudio = initAudio();
   if (!ctxAudio) return;
 
-  const sampleCount = Math.floor(ctxAudio.sampleRate * duration);
+  const sampleCount = Math.max(1, Math.floor(ctxAudio.sampleRate * duration));
   const buffer = ctxAudio.createBuffer(1, sampleCount, ctxAudio.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < sampleCount; i++) {
