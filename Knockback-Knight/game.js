@@ -562,6 +562,7 @@ function resetGame() {
   loadLevel(1);
 }
 
+/** Return true when two circular entities overlap. */
 function circleCollide(a, b) {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
@@ -569,6 +570,7 @@ function circleCollide(a, b) {
   return dx * dx + dy * dy < minDist * minDist;
 }
 
+/** Return true when a circular entity intersects an axis-aligned rectangle. */
 function circleRectCollide(circle, rect) {
   const closestX = Math.max(rect.x, Math.min(circle.x, rect.x + rect.width));
   const closestY = Math.max(rect.y, Math.min(circle.y, rect.y + rect.height));
@@ -577,6 +579,7 @@ function circleRectCollide(circle, rect) {
   return dx * dx + dy * dy < circle.radius * circle.radius;
 }
 
+/** Wrap any angle in radians into the [-PI, PI] range. */
 function normalizeAngle(angle) {
   while (angle > Math.PI) angle -= Math.PI * 2;
   while (angle < -Math.PI) angle += Math.PI * 2;
