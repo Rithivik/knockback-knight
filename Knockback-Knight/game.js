@@ -1,3 +1,4 @@
+// DOM references and rendering context
 const canvas = document.getElementById('gameCanvas');
 if (!canvas) {
   throw new Error('Game canvas element #gameCanvas not found.');
@@ -12,6 +13,7 @@ const levelDisplay = document.getElementById('level-display') || document.getEle
 const scoreDisplay = document.getElementById('score-display') || document.getElementById('score');
 const timerDisplay = document.getElementById('timer-display') || document.getElementById('time');
 
+// Gameplay tuning constants
 const BASH_COOLDOWN_MS = 450;
 const BASH_EFFECT_DURATION_MS = 150;
 const BASH_RANGE = 75;
@@ -74,6 +76,7 @@ let elapsedTime = 0;
 let countdownTimer = 0;
 let lastCountdownStep = -1;
 let levelTransitionTimer = 0;
+// Mutable arena state
 let warningFlashTimer = 0;
 let hazards = [];
 let enemies = [];
