@@ -1347,8 +1347,7 @@ function drawStartOverlay(now) {
   ctx.fillStyle = 'rgba(26, 29, 40, 0.92)';
   ctx.strokeStyle = '#38405a';
   ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(canvas.width / 2 - 220, canvas.height / 2 - 44, 440, 146, 10);
+  drawRoundedRectPath(canvas.width / 2 - 220, canvas.height / 2 - 44, 440, 146, 10);
   ctx.fill();
   ctx.stroke();
 
