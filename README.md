@@ -16,3 +16,16 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000/Knockback-Knight/`.
 
+## Repository Structure
+
+```text
+2D-Games/
+├── .gitignore
+├── README.md
+└── Knockback-Knight/
+    ├── index.html
+    ├── style.css
+    ├── game.js
+    └── README.md
+```
+
