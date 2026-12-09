@@ -120,7 +120,12 @@ function startMusicScheduler() {
 function scheduleMusicNotes() {
   if (!audioCtx || audioCtx.state !== 'running' || !musicEnabled || !musicGain) return;
 
-  const lookahead = audioCtx.currentTime + 0.14;
+  const now = audioCtx.currentTime;
+  if (nextMusicNoteTime < now - 0.1) {
+    nextMusicNoteTime = now + 0.04;
+  }
+
+  const lookahead = now + 0.14;
   while (nextMusicNoteTime < lookahead) {
     playMusicStep(nextMusicNoteTime, musicStepIndex);
     nextMusicNoteTime += MUSIC_STEP_SEC;
