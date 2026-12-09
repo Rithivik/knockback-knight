@@ -1246,13 +1246,31 @@ function drawHeart(x, y, size, filled) {
   ctx.restore();
 }
 
+function drawRoundedRectPath(x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(x, y, width, height, r);
+    return;
+  }
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + width - r, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+  ctx.lineTo(x + width, y + height - r);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+  ctx.lineTo(x + r, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
 function drawHealthHUD() {
   ctx.save();
   ctx.fillStyle = 'rgba(18, 20, 28, 0.72)';
   ctx.strokeStyle = '#2b3042';
   ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.roundRect(12, 12, 92, 32, 8);
+  drawRoundedRectPath(12, 12, 92, 32, 8);
   ctx.fill();
   ctx.stroke();
   ctx.restore();
