@@ -586,6 +586,7 @@ function normalizeAngle(angle) {
   return angle;
 }
 
+/** Trigger a shield bash in the specified facing angle and knock back enemies in range. */
 function triggerBash(angle) {
   if (gameState !== 'playing' || levelTransitionTimer > 0) return;
 
@@ -641,6 +642,7 @@ function getMovementVector() {
   return { x: dx / length, y: dy / length };
 }
 
+/** Trigger a short invulnerable dash in the active movement or facing direction. */
 function triggerDash() {
   if (gameState !== 'playing' || levelTransitionTimer > 0) return;
   if (dashTimer > 0 || dashCooldownTimer > 0) return;
@@ -738,6 +740,7 @@ function handleCanvasMouseDown(event) {
   triggerBash(angle);
 }
 
+/** Apply 1 point of damage to the player and bounce away from the damage source. */
 function damagePlayer(sourceX, sourceY) {
   player.hp = Math.max(0, player.hp - 1);
   player.invulnTimer = INVULN_DURATION_SEC;
