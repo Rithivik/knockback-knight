@@ -1,5 +1,11 @@
 const canvas = document.getElementById('gameCanvas');
+if (!canvas) {
+  throw new Error('Game canvas element #gameCanvas not found.');
+}
 const ctx = canvas.getContext('2d');
+if (!ctx) {
+  throw new Error('2D rendering context is unavailable.');
+}
 const musicBtn = document.getElementById('music-btn') || document.getElementById('musicBtn');
 const restartBtn = document.getElementById('restart-btn') || document.getElementById('restartBtn');
 const levelDisplay = document.getElementById('level-display') || document.getElementById('level');
