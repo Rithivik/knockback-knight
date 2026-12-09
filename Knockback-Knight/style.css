@@ -37,6 +37,7 @@ body {
   background-color: #1a1d28;
   border: 1px solid #2b3042;
   border-radius: 8px;
+  user-select: none;
 }
 
 .hud-stats {
@@ -78,6 +79,12 @@ body {
   background-color: #202433;
 }
 
+#musicBtn:focus-visible,
+#restartBtn:focus-visible {
+  outline: 2px solid #74c0fc;
+  outline-offset: 2px;
+}
+
 #musicBtn.muted {
   color: #9aa3ba;
   background-color: #1f2330;
@@ -93,4 +100,6 @@ body {
   background-color: #1a1d28;
   border: 1px solid #2b3042;
   border-radius: 8px;
+  user-select: none;
+  touch-action: manipulation;
 }
