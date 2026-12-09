@@ -103,3 +103,24 @@ body {
   user-select: none;
   touch-action: manipulation;
 }
+
+@media (max-width: 640px) {
+  .game-container {
+    padding: 10px;
+  }
+
+  .hud {
+    padding: 10px 12px;
+  }
+
+  .hud-stats {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  #musicBtn,
+  #restartBtn {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+}
