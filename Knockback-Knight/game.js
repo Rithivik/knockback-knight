@@ -217,25 +217,27 @@ function playTone({ type = 'sine', startFreq, endFreq, duration = 0.15, gain = 0
   const ctxAudio = initAudio();
   if (!ctxAudio) return;
 
-  const startTime = ctxAudio.currentTime + delay;
+  const safeDuration = Math.max(0.02, duration);
+  const safeGain = Math.max(0.001, gain);
+  const startTime = ctxAudio.currentTime + Math.max(0, delay);
   const osc = ctxAudio.createOscillator();
   const amp = ctxAudio.createGain();
 
   osc.type = type;
-  osc.frequency.setValueAtTime(startFreq, startTime);
+  osc.frequency.setValueAtTime(Math.max(20, startFreq), startTime);
   if (endFreq && endFreq !== startFreq) {
-    osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), startTime + duration);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), startTime + safeDuration);
   }
 
   amp.gain.setValueAtTime(0.0001, startTime);
-  amp.gain.linearRampToValueAtTime(gain, startTime + 0.01);
-  amp.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  amp.gain.linearRampToValueAtTime(safeGain, startTime + Math.min(0.01, safeDuration * 0.5));
+  amp.gain.exponentialRampToValueAtTime(0.0001, startTime + safeDuration);
 
   osc.connect(amp);
   amp.connect(ctxAudio.destination);
 
   osc.start(startTime);
-  osc.stop(startTime + duration + 0.02);
+  osc.stop(startTime + safeDuration + 0.02);
 }
 
 function playNoiseSweep({ startFreq = 900, endFreq = 220, duration = 0.11, gain = 0.14 }) {
