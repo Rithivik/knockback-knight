@@ -801,14 +801,15 @@ function checkPlayerDamage() {
   }
 }
 
-function updateHazards() {
+function updateHazards(dt) {
+  const frameScale = dt * 60;
   for (const hazard of hazards) {
     const vx = hazard.vx || 0;
     const vy = hazard.vy || 0;
     if (vx === 0 && vy === 0) continue;
 
-    hazard.x += vx;
-    hazard.y += vy;
+    hazard.x += vx * frameScale;
+    hazard.y += vy * frameScale;
 
     const minX = hazard.minX ?? 0;
     const maxX = hazard.maxX ?? canvas.width;
@@ -1468,7 +1469,7 @@ function gameLoop(now = performance.now()) {
     } else {
       elapsedTime += dt;
       updateTimerDisplay();
-      updateHazards();
+      updateHazards(dt);
       updatePlayer(dt);
       updateEnemies();
 
