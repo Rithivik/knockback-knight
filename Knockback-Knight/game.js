@@ -197,6 +197,7 @@ function toggleMusic() {
   }
 }
 
+/** Initialize or resume the Web Audio API context and background music scheduler. */
 function initAudio() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -217,6 +218,7 @@ function initAudio() {
   }
 }
 
+/** Play a synthesized oscillator tone with an exponential frequency ramp. */
 function playTone({ type = 'sine', startFreq, endFreq, duration = 0.15, gain = 0.15, delay = 0 }) {
   const ctxAudio = initAudio();
   if (!ctxAudio) return;
@@ -244,6 +246,7 @@ function playTone({ type = 'sine', startFreq, endFreq, duration = 0.15, gain = 0
   osc.stop(startTime + safeDuration + 0.02);
 }
 
+/** Play a filtered white-noise sweep for whoosh/bash sound effects. */
 function playNoiseSweep({ startFreq = 900, endFreq = 220, duration = 0.11, gain = 0.14 }) {
   const ctxAudio = initAudio();
   if (!ctxAudio) return;
@@ -276,6 +279,7 @@ function playNoiseSweep({ startFreq = 900, endFreq = 220, duration = 0.11, gain 
   source.stop(ctxAudio.currentTime + duration + 0.01);
 }
 
+/** Play a sequential note arpeggio using triangle-wave tones. */
 function playArpeggio(notes, stepSec = 0.09, durationSec = 0.22, gain = 0.13) {
   notes.forEach((freq, index) => {
     playTone({
