@@ -1051,7 +1051,10 @@ function drawBashEffect() {
   ctx.restore();
 }
 
-function updateEnemies() {
+function updateEnemies(dt) {
+  const frameScale = dt * 60;
+  const friction = Math.pow(KNOCKBACK_FRICTION, frameScale);
+
   for (const enemy of enemies) {
     if (!enemy.alive) continue;
 
@@ -1060,14 +1063,14 @@ function updateEnemies() {
     const dist = Math.hypot(dx, dy);
 
     if (dist > 1) {
-      enemy.x += (dx / dist) * enemy.speed;
-      enemy.y += (dy / dist) * enemy.speed;
+      enemy.x += (dx / dist) * enemy.speed * frameScale;
+      enemy.y += (dy / dist) * enemy.speed * frameScale;
     }
 
-    enemy.x += enemy.vx;
-    enemy.y += enemy.vy;
-    enemy.vx *= KNOCKBACK_FRICTION;
-    enemy.vy *= KNOCKBACK_FRICTION;
+    enemy.x += enemy.vx * frameScale;
+    enemy.y += enemy.vy * frameScale;
+    enemy.vx *= friction;
+    enemy.vy *= friction;
 
     if (Math.abs(enemy.vx) < 0.05) enemy.vx = 0;
     if (Math.abs(enemy.vy) < 0.05) enemy.vy = 0;
@@ -1471,7 +1474,7 @@ function gameLoop(now = performance.now()) {
       updateTimerDisplay();
       updateHazards(dt);
       updatePlayer(dt);
-      updateEnemies();
+      updateEnemies(dt);
 
       if (enemies.length === 0) {
         if (currentLevel < MAX_LEVEL) {
