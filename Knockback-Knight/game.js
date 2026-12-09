@@ -1291,8 +1291,7 @@ function drawHealthHUD() {
   ctx.fillStyle = 'rgba(18, 20, 28, 0.78)';
   ctx.strokeStyle = isReady ? '#4dabf7' : '#2b3042';
   ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.roundRect(barX, barY, barW, barH, 6);
+  drawRoundedRectPath(barX, barY, barW, barH, 6);
   ctx.fill();
   ctx.stroke();
 
@@ -1300,8 +1299,7 @@ function drawHealthHUD() {
   const fillW = Math.max(0, (barW - innerPad * 2) * fillRatio);
   if (fillW > 0) {
     ctx.fillStyle = isReady ? 'rgba(77, 171, 247, 0.85)' : 'rgba(59, 91, 219, 0.65)';
-    ctx.beginPath();
-    ctx.roundRect(barX + innerPad, barY + innerPad, fillW, barH - innerPad * 2, 4);
+    drawRoundedRectPath(barX + innerPad, barY + innerPad, fillW, barH - innerPad * 2, 4);
     ctx.fill();
   }
 
