@@ -1534,6 +1534,11 @@ function gameLoop(now = performance.now()) {
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', handleKeyUp);
 window.addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    keys.clear();
+  }
+});
 canvas.addEventListener('mousedown', handleCanvasMouseDown);
 if (musicBtn) {
   musicBtn.addEventListener('click', () => {
